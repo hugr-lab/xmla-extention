@@ -86,12 +86,15 @@ jobs:
         # only: Apple's GSS.framework exports no gss_wrap_iov and no NTLM
         # mechanism (research D11), so a client build there would fail for a
         # reason that has nothing to do with the change under test.
+        # macos-15: GitHub retired the macOS 14 images on 2026-11-02
+        # (actions/runner-images#13518), and a macos-14 job is now cancelled
+        # before it gets a runner.
         os:
           - id: linux
             runner: ubuntu-latest
             require_gss: 'ON'
           - id: macos
-            runner: macos-14
+            runner: macos-15
             require_gss: 'OFF'
     steps:
       - uses: actions/checkout@v7
