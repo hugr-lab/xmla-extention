@@ -58,9 +58,10 @@ repo:
   # The tree the STABLE lane builds. Since the v2.0.0 release build.yml sets
   # DUCKDB_LATEST_STABLE to a v2.0 release (v2.0.1 now) and feeds `ref` to
   # it, so this is the lane that publishes what `INSTALL xmla FROM community`
-  # fetches on a released DuckDB. (Before that it was v1.5.5, which a v2.0-only extension cannot
-  # build against, and nothing in this file can opt out of a DuckDB version.)
-  ref: "c6112da659a7f778888e28ed3a045257201cb2f2"
+  # fetches on a released DuckDB. (Before that it was v1.5.5, which a v2.0-only
+  # extension cannot build against, and nothing in this file can opt out of a
+  # DuckDB version.)
+  ref: "8d345026653379b20778a5acf940d5793d55ec90"
 
   # The tree the PRERELEASE lane builds: build_next.yml calls build.yml with
   # duckdb_version 'v2.0-cyanoptera', the v2.0 release branch, and
@@ -78,7 +79,7 @@ repo:
   # signature parameters). The two pins hold the same SHA
   # today; nothing keeps them equal, and they diverge the moment main carries a
   # commit only one lane should build, which is why they stay distinct fields.
-  ref_next: "c6112da659a7f778888e28ed3a045257201cb2f2"
+  ref_next: "8d345026653379b20778a5acf940d5793d55ec90"
 
 docs:
   hello_world: |
