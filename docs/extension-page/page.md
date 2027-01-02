@@ -63,7 +63,8 @@ CREATE SECRET cubes (TYPE xmla, HOST 'ssas-host', PORT 2384,
 
 - It is for Linux. On macOS it works only as a build of your own. On Windows, use the extension `msolap`.
 - It uses the Kerberos library of your system, and for NTLM its NTLM plugin: `libgssapi-krb5-2` and `gss-ntlmssp` on
-  Debian and Ubuntu, `krb5-libs` and `gssntlmssp` on Red Hat systems.
+  Debian and Ubuntu, `krb5-libs` and `gssntlmssp` on Red Hat systems. NTLM needs Ubuntu 24.04, Debian 12 or later:
+  the plugin of Ubuntu 22.04 is too old.
 - Tested with SQL Server 2022 and NTLM. Kerberos is built in but has not been tested with a real server. Azure Analysis
   Services and Power BI have not been tested either.
 - The server needs a fixed port. Named instances are not looked up.

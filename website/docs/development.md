@@ -22,7 +22,7 @@ On macOS that means `brew install krb5` and
 
 `.github/workflows/distribution.yml` builds `linux_amd64` and `linux_arm64` for
 the DuckDB release, on every push to `main` and for every tag `v*`. It builds on
-AlmaLinux 8 against the system's krb5, then loads the result on Ubuntu 22.04,
+AlmaLinux 8 against the system's krb5, then loads the result on Ubuntu 24.04,
 Debian 13 and AlmaLinux 8 and checks that the login uses the system's NTLM.
 They are made for [hugr-lab/extensions](https://github.com/hugr-lab/extensions),
 which signs and publishes builds: `main` as nightly, GitHub releases as stable.

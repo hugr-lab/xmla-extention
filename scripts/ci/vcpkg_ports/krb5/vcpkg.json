@@ -1,5 +1,5 @@
 {
   "name": "krb5",
   "version": "1.18.2",
-  "description": "Stands in for vcpkg's krb5 in distribution.yml: the build takes the system library, see the Makefile"
+  "description": "Stands in for vcpkg's krb5 in distribution.yml: the build takes the library of the system"
 }

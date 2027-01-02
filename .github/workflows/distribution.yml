@@ -1,8 +1,7 @@
 # The builds that hugr-lab/extensions signs and publishes: main as nightly, a release (tag v*) as stable.
 #
 # Linux only, and with the SYSTEM krb5, not vcpkg's: a vcpkg-built one does not find the host's NTLM mechanism
-# (test/gss/README.md). The Makefile installs krb5-devel in the build container, and an empty port stands in for
-# the one vcpkg.json asks for.
+# (test/gss/README.md). The build image has krb5-devel, and an empty port stands in for the one vcpkg.json asks for.
 name: Distribution build
 
 on:
@@ -16,7 +15,6 @@ on:
       - scripts/ci/vcpkg_ports/**
       - extension_config.cmake
       - CMakeLists.txt
-      - Makefile
       - vcpkg.json
   workflow_dispatch:
 
@@ -38,6 +36,7 @@ jobs:
       # Leaves linux_amd64 and linux_arm64; description.yml says why there is no macOS and no Windows build.
       exclude_archs: 'osx_amd64;osx_arm64;windows_amd64;windows_amd64_mingw;windows_arm64;wasm_mvp;wasm_eh;wasm_threads'
       vcpkg_overlay_ports: scripts/ci/vcpkg_ports
+      reduced_ci_mode: disabled # or a pull request builds linux_amd64 only
 
   # The build image is not where it runs: load it where users do, and see that NTLM is found there.
   load:
@@ -46,7 +45,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ['ubuntu:22.04', 'debian:13', 'almalinux:8']
+        # Not ubuntu:22.04: its gss-ntlmssp 0.7 needs MD4, which its OpenSSL 3 has switched off.
+        image: ['ubuntu:24.04', 'debian:13', 'almalinux:8']
         arch: [amd64, arm64]
     runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 15

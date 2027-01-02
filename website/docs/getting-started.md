@@ -16,6 +16,10 @@ NTLM plugin:
 | Debian, Ubuntu | `apt-get install libgssapi-krb5-2 gss-ntlmssp` |
 | RHEL, AlmaLinux, Fedora | `dnf install krb5-libs gssntlmssp` |
 
+NTLM does not work on Ubuntu 22.04 as it is installed: its `gss-ntlmssp` 0.7
+needs MD4, which OpenSSL 3 switches off, and the login stops with "no usable
+credential for the requested mechanism". Use Ubuntu 24.04 or Debian 12 or later.
+
 ## What you need from the server
 
 - **A pinned port.** There is no named-instance redirector: the service on TCP
