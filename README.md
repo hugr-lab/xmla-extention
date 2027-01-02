@@ -21,8 +21,9 @@ protocol rather than for a product, because the same protocol serves SSAS, Azure
 Services and Power BI Premium endpoints — and because naming it after a provider DLL would
 misdescribe an implementation that uses no provider at all.
 
+There is no published build yet, so [build it](#building) first.
+
 ```sql
-INSTALL xmla FROM community;
 LOAD xmla;
 
 CREATE SECRET ssas (TYPE xmla, MECHANISM 'ntlm', USER 'reader', PASSWORD '...');

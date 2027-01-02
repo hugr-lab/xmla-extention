@@ -4,14 +4,21 @@ title: Getting started
 
 ## Install
 
-```sql
-INSTALL xmla FROM community;
-LOAD xmla;
-```
+There is no published build yet: [build it](./development.md) and load it with
+`LOAD`. Linux is the supported platform. macOS builds locally but is not
+redistributable, and Windows is not a target.
 
-Linux is the supported platform. macOS builds locally but is not
-redistributable, and Windows is not a target — see
-[Building](./development.md).
+The extension uses the Kerberos library of your system, and for NTLM also its
+NTLM plugin:
+
+| | |
+|---|---|
+| Debian, Ubuntu | `apt-get install libgssapi-krb5-2 gss-ntlmssp` |
+| RHEL, AlmaLinux, Fedora | `dnf install krb5-libs gssntlmssp` |
+
+NTLM does not work on Ubuntu 22.04 as it is installed: its `gss-ntlmssp` 0.7
+needs MD4, which OpenSSL 3 switches off, and the login stops with "no usable
+credential for the requested mechanism". Use Ubuntu 24.04 or Debian 12 or later.
 
 ## What you need from the server
 

@@ -1,10 +1,8 @@
 # Registers the xmla extension with DuckDB's build system.
 #
-# EXTENSION_VERSION is explicit. Without it DuckDB falls back to
-# duckdb_extension_generate_version(), which runs `git describe` — and with no
-# v*.*.* tag in this repository that does not match the semver pattern, so the
-# reported version becomes a 10-character commit hash. `LOAD xmla` would then
-# report something no release note mentions.
+# No EXTENSION_VERSION: DuckDB then takes it from git, the tag of a release or
+# else the first 10 characters of the commit. hugr-lab/extensions publishes a
+# build under that version and refuses one that does not match its commit.
 #
 # LOAD_TESTS registers <source>/test/sql as the sqllogictest path. It is back now
 # that test/sql exists and has something to say; it was removed while the
@@ -13,6 +11,5 @@
 # that globbed to nothing.
 duckdb_extension_load(xmla
     SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR}
-    EXTENSION_VERSION "0.0.1"
     LOAD_TESTS
 )
