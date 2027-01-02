@@ -8,8 +8,9 @@ A DuckDB extension that reads **SQL Server Analysis Services** over the native
 **XMLA/TCP** binding — from Linux, with no IIS, no `msmdpump`, no COM and no
 Windows components anywhere in the path.
 
+There is no published build yet: see [Building](./development.md).
+
 ```sql
-INSTALL xmla FROM community;
 LOAD xmla;
 
 CREATE SECRET ssas (TYPE xmla, MECHANISM 'ntlm', USER 'reader', PASSWORD '...');

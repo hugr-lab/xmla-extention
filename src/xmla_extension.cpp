@@ -31,8 +31,8 @@ std::string XmlaExtension::Name() {
 }
 
 std::string XmlaExtension::Version() const {
-#ifdef XMLA_VERSION
-	return XMLA_VERSION;
+#ifdef EXT_VERSION_XMLA
+	return EXT_VERSION_XMLA;
 #else
 	return DefaultVersion();
 #endif

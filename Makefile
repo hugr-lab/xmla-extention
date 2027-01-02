@@ -43,6 +43,18 @@ fmt:
 fmt-check:
 	./scripts/ci/clang_format.sh --check
 
+# The distribution build runs each step in a fresh container of extension-ci-tools
+# (manylinux_2_28), which has krb5-libs but not krb5-devel, so the package is
+# installed in the container that compiles. The extension then uses the krb5 of
+# the system it runs on; see .github/workflows/distribution.yml.
+ifeq ($(LINUX_CI_IN_DOCKER),1)
+.PHONY: krb5-devel
+krb5-devel:
+	rpm -q krb5-devel || yum install -y krb5-devel
+
+release: krb5-devel
+endif
+
 # Run the spike against a live instance, in a Linux container. Needs XMLA_HOST;
 # see "Running the probe against a live instance" in README.md.
 probe:

@@ -2,7 +2,6 @@ cmake_minimum_required(VERSION 3.16)
 
 # The extension name must match the entry-point function name DuckDB looks for.
 set(TARGET_NAME xmla)
-set(XMLA_EXTENSION_VERSION "0.0.1")
 
 project(${TARGET_NAME} CXX)
 
@@ -250,7 +249,6 @@ if(COMMAND build_loadable_extension)
             # extension against DuckDB.
             target_link_libraries(${target} ${XMLA_GSS_LIBRARIES})
         endif()
-        target_compile_definitions(${target} PRIVATE XMLA_VERSION="${XMLA_EXTENSION_VERSION}")
     endforeach()
 
     install(
