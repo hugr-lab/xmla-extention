@@ -21,6 +21,7 @@ JOIN local_notes n ON p.ProductKey = n.k;
 ### Query a cube with MDX
 
 ```sql
+-- cubes: a secret, see Connect
 SELECT * FROM xmla_execute('secret=cubes',
   'SELECT {[Measures].[Sales Amount]}
      ON COLUMNS,
@@ -46,6 +47,13 @@ CREATE SECRET ssas (TYPE xmla, HOST 'ssas-host', PORT 2383,
   MECHANISM 'ntlm', USER 'reader', PASSWORD '...');
 ATTACH 'secret=ssas' AS aw (TYPE xmla);
 SHOW ALL TABLES;
+```
+
+Cubes are on a multidimensional instance. The example with MDX uses a second secret, for that instance:
+
+```sql
+CREATE SECRET cubes (TYPE xmla, HOST 'ssas-host', PORT 2384,
+  MECHANISM 'ntlm', USER 'reader', PASSWORD '...');
 ```
 
 `ATTACH` itself does not contact the server: a wrong address shows with the first query. More in
